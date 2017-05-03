@@ -47,7 +47,7 @@ Add a `tsconfig.json` file in the src folder that tells the TypeScript transpile
 
 Create this `Dockerfile` in the root of your 'app' project:
 
-```
+```dockerfile
 # Use an official node runtime as a base image
 FROM node:6.5.0-slim
 
