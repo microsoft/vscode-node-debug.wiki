@@ -78,7 +78,7 @@ services:
       - "5858:5858"
 ```
 
-The launch configuration:
+The launch configuration uses 'docker-compose' to build the image and launch the server in development mode and the attaches the node debugger:    
 
 ```json
 {
@@ -88,7 +88,6 @@ The launch configuration:
       "type": "node",
       "request": "launch",
       "name": "Launch in Docker",
-      "preLaunchTask": "npm",
       "runtimeExecutable": "docker-compose",
       "runtimeArgs": [ "up" ],
       "port": 5858,
