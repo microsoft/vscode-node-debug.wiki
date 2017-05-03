@@ -5,7 +5,7 @@ It adds additional information about:
 
 Create a new project in VS Code.
 
-We need these files files:
+We need these files:
 
 - A TypeScript file with the actual app code
 - A package.json to define the npm dependencies and the entry point
