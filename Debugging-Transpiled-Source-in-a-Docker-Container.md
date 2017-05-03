@@ -68,7 +68,7 @@ CMD ["npm", "start"]
 
 Create a `docker-compose.yml` file side-by-side to the `Dockerfile`:
 
-```
+```yml
 version: "2"
 
 services:
