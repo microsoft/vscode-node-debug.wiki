@@ -13,7 +13,7 @@ We need these files files:
 - A Compose file to set up a development environment
 - A launch configuration that launches the app in Docker and attaches the debugger 
 
-Create a folder 'src' with a file `index.ts`:
+Create a folder `src` with a file `index.ts`:
 
 ```ts
 import * as http from 'http';
@@ -27,7 +27,7 @@ http.createServer((req, res) => {
 }).listen(3000);
 ```
 
-Add a `tsconfig.json` file in the src folder that tells the TypeScript transpiler that we need source maps and where to put them:
+Add a `tsconfig.json` file in the `src` folder that tells the TypeScript transpiler that we need source maps and where to put them:
 
 ```json
 {
@@ -41,7 +41,7 @@ Add a `tsconfig.json` file in the src folder that tells the TypeScript transpile
 }
 ```
 
-Create this `Dockerfile` in the root of your 'app' project:
+Create this `Dockerfile` in the root of your project:
 
 ```dockerfile
 # Use an official node runtime as a base image
@@ -101,4 +101,5 @@ The launch configuration uses 'docker-compose' to build the image and launch the
       "internalConsoleOptions": "neverOpen"
     }
   ]
-}```
+}
+```
