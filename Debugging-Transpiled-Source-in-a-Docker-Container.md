@@ -1,5 +1,5 @@
 This recipe was inspired by the excellent blog post https://blog.docker.com/2016/07/live-debugging-docker/.
-It adds information about:
+It adds additional information about:
 - how to make this work with transpiled source
 - how to use a single launch configuration to launch docker and attach the node debugger 
 
