@@ -85,22 +85,28 @@ services:
 The launch configuration:
 
 ```json
-	{
-		"type": "node",
-		"request": "launch",
-		"name": "Launch in Docker",
-		"preLaunchTask": "npm",
-		"runtimeExecutable": "docker-compose",
-		"runtimeArgs": [ "up" ],
-		"port": 5858,
-		"restart": true,
-		"localRoot": "${workspaceRoot}",
-		"remoteRoot": "/code",
-		"outFiles": [
-			"${workspaceRoot}/dist/**/*.js"
-		],
-		"console": "integratedTerminal",
-		"internalConsoleOptions": "neverOpen"
-	},
-```
-
+{
+  // Use IntelliSense to learn about possible Node.js debug attributes.
+  // Hover to view descriptions of existing attributes.
+  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Launch in Docker",
+      "preLaunchTask": "npm",
+      "runtimeExecutable": "docker-compose",
+      "runtimeArgs": [ "up" ],
+      "port": 5858,
+      "restart": true,
+      "localRoot": "${workspaceRoot}",
+      "remoteRoot": "/code",
+      "outFiles": [
+        "${workspaceRoot}/dist/**/*.js"
+      ],
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen"
+    }
+  ]
+}```
