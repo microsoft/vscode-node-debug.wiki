@@ -1,3 +1,18 @@
+Create a directory to work from:
+
+```
+mkdir app
+$ cd app
+```
+
+We need 5 files:
+
+- A TypeScript file to contain the actual app code
+- A package.json to define the npm dependencies and the entry point
+- A Dockerfile to package the whole app in a container
+- A Compose file to set up a development environment.
+
+
 ```json
 	{
 		"type": "node",
