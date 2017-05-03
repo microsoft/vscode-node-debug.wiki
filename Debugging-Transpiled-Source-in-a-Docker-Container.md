@@ -1,3 +1,5 @@
+This recipe is based on this excellent blog https://blog.docker.com/2016/07/live-debugging-docker/
+
 Create a directory to work from:
 
 ```
@@ -5,13 +7,82 @@ mkdir app
 $ cd app
 ```
 
-We need 5 files:
+Open the app folder in VS Code.
 
-- A TypeScript file to contain the actual app code
+We need these files files:
+
+- A TypeScript file with the actual app code
 - A package.json to define the npm dependencies and the entry point
 - A Dockerfile to package the whole app in a container
-- A Compose file to set up a development environment.
+- A Compose file to set up a development environment
+- A launch configuration that launches the app in Docker and attaches the debugger 
 
+Create a folder 'src' with a file `index.ts`:
+
+```ts
+import * as http from 'http';
+
+let reqCnt = 1;
+
+http.createServer((req, res) => {
+	res.writeHead(200, { 'Content-Type': 'text/html' });
+	res.end(`<html><head><meta http-equiv="refresh" content="2"></head><body>Request Count : ${reqCnt}</body></html>`);
+	console.log("handled request: " + reqCnt++);
+}).listen(3000);
+```
+
+Add a `tsconfig.json` file in the src folder that tells the TypeScript transpiler that we need source maps and where to put them:
+
+```json
+{
+    "compilerOptions": {
+        "target": "es6",
+        "module": "commonjs",
+        "moduleResolution": "node",
+        "outDir": "../dist",
+        "sourceMap": true
+    }
+}
+```
+
+Create this `Dockerfile` in the root of your 'app' project:
+
+```
+# Use an official node runtime as a base image
+FROM node:6.5.0-slim
+
+WORKDIR /code
+
+RUN npm install -g nodemon
+
+COPY package.json /code/package.json
+RUN npm install && npm ls
+RUN mv /code/node_modules /node_modules
+
+# Copy over and build the server
+COPY . /code
+
+# And set the default command to start the server
+CMD ["npm", "start"]
+```
+
+Create a `docker-compose.yml` file side-by-side to the `Dockerfile`:
+
+```
+version: "2"
+
+services:
+  web:
+    build: .
+    command: nodemon --debug=5858
+    volumes:
+      - .:/code
+    ports:
+      - "3000:3000"
+      - "5858:5858"
+```
+
+The launch configuration:
 
 ```json
 	{
@@ -32,3 +103,4 @@ We need 5 files:
 		"internalConsoleOptions": "neverOpen"
 	},
 ```
+
