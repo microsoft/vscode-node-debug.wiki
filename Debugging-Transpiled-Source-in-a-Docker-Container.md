@@ -8,6 +8,7 @@ Create a new project in VS Code.
 We need these files:
 
 - A TypeScript file with the actual app code
+- A tsconfig.json that configures the transpilation of TypeScript to JavaScript
 - A package.json to define the npm dependencies and the entry point
 - A Dockerfile to package the whole app in a container
 - A Compose file to set up a development environment
@@ -25,6 +26,24 @@ http.createServer((req, res) => {
 	res.end(`<html><head><meta http-equiv="refresh" content="2"></head><body>Request Count : ${reqCnt}</body></html>`);
 	console.log("handled request: " + reqCnt++);
 }).listen(3000);
+```
+
+```json
+{
+  "name": "app",
+  "version": "0.0.0",
+  "scripts": {
+    "watch": "node ./node_modules/typescript/bin/tsc -w -p ./src",
+    "nodemon": "./node_modules/.bin/nodemon --watch ./dist --debug=5858 --nolazy ./dist/index.js",
+    "start": "node ./dist/index.js"
+  },
+  "devDependencies": {
+    "@types/node": "^6.0.50",
+    "typescript": "^2.3.2",
+    "nodemon": "^1.11.0"
+  },
+  "main": "./dist/index.js"
+}
 ```
 
 Add a `tsconfig.json` file in the `src` folder that tells the TypeScript transpiler that we need source maps and where to put them:
