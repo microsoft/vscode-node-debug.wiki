@@ -1,13 +1,9 @@
-This recipe is based on this excellent blog https://blog.docker.com/2016/07/live-debugging-docker/
+This recipe was inspired by the excellent blog post https://blog.docker.com/2016/07/live-debugging-docker/.
+It adds information about:
+- how to make this work with transpiled source
+- how to use a single launch configuration to launch docker and attach the node debugger 
 
-Create a directory to work from:
-
-```
-mkdir app
-$ cd app
-```
-
-Open the app folder in VS Code.
+Create a new project in VS Code.
 
 We need these files files:
 
