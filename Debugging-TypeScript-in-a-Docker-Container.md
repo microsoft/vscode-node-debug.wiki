@@ -37,9 +37,9 @@ Add this `package.json` which lists the dependencies and defines some scripts fo
   "name": "server",
   "version": "0.0.0",
   "scripts": {
-    "build": "node ./node_modules/typescript/bin/tsc -p ./src",
-    "watch": "node ./node_modules/typescript/bin/tsc -w -p ./src",
-    "debug": "./node_modules/.bin/nodemon --watch ./dist --debug=5858 --nolazy ./dist/index.js",
+    "build": "tsc -p ./src",
+    "watch": "tsc -w -p ./src",
+    "debug": "nodemon --watch ./dist --debug=5858 --nolazy ./dist/index.js",
     "docker-debug": "docker-compose up",
     "start": "node ./dist/index.js"
   },
@@ -172,6 +172,8 @@ Instead of launching Docker from the command line and then attaching the debugge
       "type": "node",
       "request": "launch",
       "name": "Launch in Docker",
+      "preLaunchTask": "tsc-watch",
+      "protocol": "legacy",
       "runtimeExecutable": "npm",
       "runtimeArgs": [ "run", "docker-debug" ],
       "port": 5858,
