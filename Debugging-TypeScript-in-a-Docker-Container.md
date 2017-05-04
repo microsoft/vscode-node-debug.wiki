@@ -54,11 +54,11 @@ Add this `package.json` which lists the dependencies and defines some scripts fo
 }
 ```
 
-- The 'build' script uses the TypeScript compiler to translate the source into JavaScript in the 'dist' folder.
-- The 'watch' script runs the TypeScript compiler in 'watch' mode: whenever the TypeScript source is modified, it is transpiled into the 'dist' folder.
-- The 'debug' script uses 'nodemon' to watch for changes in the 'dist' folder and restart the node runtime in debug mode.
-- The 'docker-debug' script creates a docker image for debugging. 
-- The 'start' script runs the server in production mode.
+- The `build` script uses the TypeScript compiler to translate the source into JavaScript in the 'dist' folder.
+- The `watch` script runs the TypeScript compiler in 'watch' mode: whenever the TypeScript source is modified, it is transpiled into the 'dist' folder.
+- The `debug` script uses 'nodemon' to watch for changes in the 'dist' folder and restart the node runtime in debug mode.
+- The `docker-debug` script creates a docker image for debugging. 
+- The `start` script runs the server in production mode.
 
 Create a `task.json` inside the `.vscode` folder:
 
