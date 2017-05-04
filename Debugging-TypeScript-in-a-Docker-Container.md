@@ -52,7 +52,8 @@ Add this `package.json` which lists the dependencies and defines some scripts fo
   "version": "0.0.0",
   "scripts": {
     "watch": "node ./node_modules/typescript/bin/tsc -w -p ./src",
-    "nodemon": "./node_modules/.bin/nodemon --watch ./dist --debug=5858 --nolazy ./dist/index.js",
+    "debug": "./node_modules/.bin/nodemon --watch ./dist --debug=5858 --nolazy ./dist/index.js",
+    "docker-debug": "docker-compose up",
     "start": "node ./dist/index.js"
   },
   "devDependencies": {
@@ -63,6 +64,9 @@ Add this `package.json` which lists the dependencies and defines some scripts fo
   "main": "./dist/index.js"
 }
 ```
+- The 'watch' script runs the TypeScript compiler in 'watch' mode: whenever the TypeScript source is modified, it is transpiled into the 'dist' folder.
+- The 'debug' script uses 'nodemon' to watch for changes in the 'dist' folder and restart the node runtime in debug mode.
+- The 'docker-debug' script creates a docker image for debugging. 
 
 Create a `task.json` inside the `.vscode` folder:
 
@@ -71,7 +75,7 @@ Create a `task.json` inside the `.vscode` folder:
   "version": "0.1.0",
   "tasks": [
     {
-      "taskName": "tsc watch",
+      "taskName": "tsc-watch",
       "command": "npm",
       "args": [ "run", "watch" ],
       "isBackground": true,
@@ -82,6 +86,8 @@ Create a `task.json` inside the `.vscode` folder:
   ]
 }
 ```
+The 'tsc-watch' task runs the npm 'watch' script and registers as the VS Code 'build' command.
+The build command will be automatically triggered whenever a debug session is started but it can be triggered manually as well.
 
 Create this `Dockerfile` in the root of your project:
 
