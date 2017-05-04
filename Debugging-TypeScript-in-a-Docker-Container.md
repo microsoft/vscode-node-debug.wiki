@@ -28,19 +28,19 @@ http.createServer((req, res) => {
 }).listen(3000);
 ```
 
-This is a trivial http server that serves a single self-refreshing page with a request counter. 
+This is a trivial http server that serves a self-refreshing page showing a request counter. 
 
 Add a `tsconfig.json` file in the `src` folder that tells the TypeScript compiler that we need source maps and where to put them:
 
-```json
+```ts
 {
-    "compilerOptions": {
-        "target": "es6",
-        "module": "commonjs",
-        "moduleResolution": "node",
-        "outDir": "../dist",
-        "sourceMap": true
-    }
+  "compilerOptions": {
+    "target": "es6",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "outDir": "../dist",
+    "sourceMap": true
+  }
 }
 ```
 
@@ -64,12 +64,10 @@ Add this `package.json` which lists the dependencies and defines some scripts fo
 }
 ```
 
-Create a `task.json` inside `.vscode` folder:
+Create a `task.json` inside the `.vscode` folder:
 
 ```ts
 {
-  // See https://go.microsoft.com/fwlink/?LinkId=733558
-  // for the documentation about the tasks.json format
   "version": "0.1.0",
   "tasks": [
     {
@@ -93,18 +91,15 @@ FROM node:6.5.0-slim
 
 WORKDIR /code
 
-RUN npm install -g nodemon
-
-COPY package.json /code/package.json
-RUN npm install && npm ls
-RUN mv /code/node_modules /node_modules
-
 # Copy over and build the server
 COPY . /code
+RUN npm install
 
 # And set the default command to start the server
-CMD ["npm", "start"]
+CMD [ "npm", "start" ]
 ```
+
+This creates the docker image from an official node runtime and copies the VS Code project into a `/code` folder and runs `npm install` to load the required npm modules and build the server. Finally it starts the server via the npm 'start' script.
 
 Create a `docker-compose.yml` file side-by-side to the `Dockerfile`:
 
@@ -114,9 +109,9 @@ version: "2"
 services:
   web:
     build: .
-    command: nodemon --debug=5858
+    command: npm run nodemon
     volumes:
-      - .:/code
+      - ./dist:/code/dist
     ports:
       - "3000:3000"
       - "5858:5858"
@@ -124,7 +119,7 @@ services:
 
 The launch configuration uses 'docker-compose' to build the image and launch the server in development mode and the attaches the node debugger:    
 
-```json
+```ts
 {
   "version": "0.2.0",
   "configurations": [
