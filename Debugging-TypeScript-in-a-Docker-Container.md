@@ -28,6 +28,24 @@ http.createServer((req, res) => {
 }).listen(3000);
 ```
 
+This is a trivial http server that serves a single self-refreshing page with a request counter. 
+
+Add a `tsconfig.json` file in the `src` folder that tells the TypeScript compiler that we need source maps and where to put them:
+
+```json
+{
+    "compilerOptions": {
+        "target": "es6",
+        "module": "commonjs",
+        "moduleResolution": "node",
+        "outDir": "../dist",
+        "sourceMap": true
+    }
+}
+```
+
+Add this `package.json` which lists the dependencies and defines some scripts for building and running the server:
+
 ```json
 {
   "name": "app",
@@ -46,17 +64,24 @@ http.createServer((req, res) => {
 }
 ```
 
-Add a `tsconfig.json` file in the `src` folder that tells the TypeScript transpiler that we need source maps and where to put them:
+Create a `task.json` inside `.vscode` folder:
 
-```json
+```ts
 {
-    "compilerOptions": {
-        "target": "es6",
-        "module": "commonjs",
-        "moduleResolution": "node",
-        "outDir": "../dist",
-        "sourceMap": true
+  // See https://go.microsoft.com/fwlink/?LinkId=733558
+  // for the documentation about the tasks.json format
+  "version": "0.1.0",
+  "tasks": [
+    {
+      "taskName": "tsc watch",
+      "command": "npm",
+      "args": [ "run", "watch" ],
+      "isBackground": true,
+      "isBuildCommand": true,
+      "problemMatcher": "$tsc-watch",
+      "showOutput": "always"
     }
+  ]
 }
 ```
 
