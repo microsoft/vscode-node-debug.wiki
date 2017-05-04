@@ -8,9 +8,9 @@ import * as http from 'http';
 let reqCnt = 1;
 
 http.createServer((req, res) => {
-	res.writeHead(200, { 'Content-Type': 'text/html' });
-	res.end(`<html><head><meta http-equiv="refresh" content="3"></head><body>Request Count : ${reqCnt}</body></html>`);
-	console.log("handled request: " + reqCnt++);
+  res.writeHead(200, { 'Content-Type': 'text/html' });
+  res.end(`<html><head><meta http-equiv="refresh" content="3"></head><body>Request Count : ${reqCnt}</body></html>`);
+  console.log("handled request: " + reqCnt++);
 }).listen(3000);
 ```
 
@@ -159,7 +159,11 @@ For attaching the VS Code node debugger to the server running in the Docker cont
 }
 ```
 
-Instead of launching Docker from the command line and then attaching the debugger to it, we do everything in one launch configuration:
+After running "Attach to Docker" you can debug the server in TypeScript source:
+- set a breakpoint in `index.ts:8` and it will be hit after the browser has requested a new page,
+- modify the page string in `index.ts:8` and after you have saved the file, the server running in Docker restarts and the browser shows the modified page.
+
+Instead of launching Docker from the command line and then attaching the debugger to it, we can combine both steps in one launch configuration:
 ```ts
 {
   "version": "0.2.0",
