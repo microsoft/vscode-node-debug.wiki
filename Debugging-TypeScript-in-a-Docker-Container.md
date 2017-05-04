@@ -36,9 +36,10 @@ Add this `package.json` which lists the dependencies and defines some scripts fo
 
 ```json
 {
-  "name": "app",
+  "name": "server",
   "version": "0.0.0",
   "scripts": {
+    "build": "node ./node_modules/typescript/bin/tsc -p ./src",
     "watch": "node ./node_modules/typescript/bin/tsc -w -p ./src",
     "debug": "./node_modules/.bin/nodemon --watch ./dist --debug=5858 --nolazy ./dist/index.js",
     "docker-debug": "docker-compose up",
@@ -77,16 +78,16 @@ Create a `task.json` inside the `.vscode` folder:
   ]
 }
 ```
-The 'tsc-watch' task runs the npm 'watch' script and registers as the VS Code 'build' command.
+The 'tsc-watch' task runs the npm 'watch' script and registers as VS Code's 'build' command.
 The build command will be automatically triggered whenever a debug session is started but it can be triggered manually as well.
 
-You can now run the server locally 
+You can now run the server locally with these steps:
 ```
 npm install
 npm run build
 npm run start
 ```
-and opening a browser on localhost:3000
+Then open a browser on localhost:3000 and watch the request counter incrementing every 3 seconds.
 
 For running the server in a docker container we need a `Dockerfile` in the root of your project:
 
@@ -113,9 +114,9 @@ docker run -p 3000:3000 server
 
 For debugging this server in the Docker container we could just make node's debug port 5858 available (via the '-p' flag) and attach VS Code to this.
 
-But 
+But for a faster edit/compile/debug cycle we will use a more sophisticated approach by mounting the 'dist' folder of the VS Code workspace directly into the container running in Docker. And inside Docker we will use 'nodemon' for tracking changes in the 'dist' folder and restart the node runtime automatically.
 
-For development we want to 
+A good approach for this setup is to use 'docker-compose' because it allows to override individual steps in the 'Dockerfile' as needed. 
 
 Create a `docker-compose.yml` file side-by-side to the `Dockerfile`:
 
@@ -132,6 +133,37 @@ services:
       - "3000:3000"
       - "5858:5858"
 ```
+
+Here we mount the 'dist' folder of the workspace into the Docker container (which hides whatever was in that place before).
+And we replace the 'npm start' command from CMD in the Dockerfile by 'npm run nodemon'. In the ports section we add the node.js debug port.
+
+This configuration will be used when running the `docker-compose up` from the command line.
+
+For attaching the VS Code node debugger to the server running in the Docker container create this launch configuration:
+
+```ts
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "attach",
+      "name": "Attach to Docker",
+      "preLaunchTask": "tsc-watch",
+      "protocol": "legacy",
+      "port": 5858,
+      "restart": true,
+      "localRoot": "${workspaceRoot}",
+      "remoteRoot": "/server",
+      "outFiles": [
+        "${workspaceRoot}/dist/**/*.js"
+      ]
+    },
+  ]
+}
+```
+
+
 
 The launch configuration uses 'docker-compose' to build the image and launch the server in development mode and the attaches the node debugger:    
 
