@@ -160,7 +160,7 @@ For attaching the VS Code node debugger to the server running in the Docker cont
 ```
 
 After running "Attach to Docker" you can debug the server in TypeScript source:
-- set a breakpoint in `index.ts:8` and it will be hit after the browser has requested a new page,
+- set a breakpoint in `index.ts:8` and it will be hit as soon as the browser requests a new page,
 - modify the page string in `index.ts:8` and after you have saved the file, the server running in Docker restarts and the browser shows the modified page.
 
 Instead of launching Docker from the command line and then attaching the debugger to it, we can combine both steps in one launch configuration:
