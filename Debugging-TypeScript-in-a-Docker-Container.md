@@ -1,18 +1,6 @@
-This recipe was inspired by the excellent blog post https://blog.docker.com/2016/07/live-debugging-docker/.
-It adds additional information about:
-- how to make this work with transpiled source
-- how to use a single launch configuration to launch docker and attach the node debugger 
+This recipe shows how to run and debug a VS Code TypeScript project in a Docker container.
 
-Create a new project in VS Code.
-
-We need these files:
-
-- A TypeScript file with the actual app code
-- A tsconfig.json that configures the transpilation of TypeScript to JavaScript
-- A package.json to define the npm dependencies and the entry point
-- A Dockerfile to package the whole app in a container
-- A Compose file to set up a development environment
-- A launch configuration that launches the app in Docker and attaches the debugger 
+Create a new project 'server' in VS Code.
 
 Create a folder `src` with a file `index.ts`:
 
@@ -64,9 +52,12 @@ Add this `package.json` which lists the dependencies and defines some scripts fo
   "main": "./dist/index.js"
 }
 ```
+
+- The 'build' script uses the TypeScript compiler to translate the source into JavaScript in the 'dist' folder.
 - The 'watch' script runs the TypeScript compiler in 'watch' mode: whenever the TypeScript source is modified, it is transpiled into the 'dist' folder.
 - The 'debug' script uses 'nodemon' to watch for changes in the 'dist' folder and restart the node runtime in debug mode.
 - The 'docker-debug' script creates a docker image for debugging. 
+- The 'start' script runs the server in production mode.
 
 Create a `task.json` inside the `.vscode` folder:
 
@@ -89,23 +80,42 @@ Create a `task.json` inside the `.vscode` folder:
 The 'tsc-watch' task runs the npm 'watch' script and registers as the VS Code 'build' command.
 The build command will be automatically triggered whenever a debug session is started but it can be triggered manually as well.
 
-Create this `Dockerfile` in the root of your project:
+You can now run the server locally 
+```
+npm install
+npm run build
+npm run start
+```
+and opening a browser on localhost:3000
+
+For running the server in a docker container we need a `Dockerfile` in the root of your project:
 
 ```dockerfile
-# Use an official node runtime as a base image
 FROM node:6.5.0-slim
 
-WORKDIR /code
+WORKDIR /server
 
-# Copy over and build the server
-COPY . /code
+COPY . /server
 RUN npm install
+RUN npm run build
 
-# And set the default command to start the server
 CMD [ "npm", "start" ]
 ```
 
-This creates the docker image from an official node runtime and copies the VS Code project into a `/code` folder and runs `npm install` to load the required npm modules and build the server. Finally it starts the server via the npm 'start' script.
+This creates the docker image from a node runtime image, copies the VS Code project into a `/code` folder and runs `npm install` to load the required npm modules and the 'build' script to build the server. Finally it starts the server via the npm 'start' script.
+
+You can build and run a docker image 'server' with these steps:
+
+```
+docker build -t server .
+docker run -p 3000:3000 server
+```
+
+For debugging this server in the Docker container we could just make node's debug port 5858 available (via the '-p' flag) and attach VS Code to this.
+
+But 
+
+For development we want to 
 
 Create a `docker-compose.yml` file side-by-side to the `Dockerfile`:
 
@@ -117,7 +127,7 @@ services:
     build: .
     command: npm run nodemon
     volumes:
-      - ./dist:/code/dist
+      - ./dist:/server/dist
     ports:
       - "3000:3000"
       - "5858:5858"
